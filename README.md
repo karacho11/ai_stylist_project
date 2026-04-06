@@ -6,8 +6,8 @@
 
 ## 🔗 배포 링크
 
-- **서비스**: [https://your-app.vercel.app](https://your-app.vercel.app) ← 배포 후 교체
-- **백엔드 API**: [https://your-backend.onrender.com](https://your-backend.onrender.com) ← 배포 후 교체
+- **서비스**: [https://choyunseo-20260404.vercel.app] 
+- **백엔드 API**: [https://pismi-fitme-nae-cehyeonge-majneun-pis.onrender.com]
 
 ---
 
@@ -41,52 +41,6 @@
 
 ---
 
-## 실행 방법
-
-### 환경 변수 설정
-
-```bash
-# backend/.env 파일 생성
-OPENAI_API_KEY=sk-...
-PORT=4000
-FRONTEND_URL=http://localhost:3000
-```
-
-### 백엔드 실행
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-### 프론트엔드 실행
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## 배포 방법
-
-### 백엔드 → Render
-
-1. [render.com](https://render.com) 접속 → New Web Service
-2. GitHub 저장소 연결 → `backend` 폴더 선택
-3. Build Command: `npm install`
-4. Start Command: `node src/index.js`
-5. 환경변수 설정: `OPENAI_API_KEY`, `FRONTEND_URL` (Vercel URL)
-
-### 프론트엔드 → Vercel
-
-1. [vercel.com](https://vercel.com) 접속 → Import Project
-2. GitHub 저장소 연결 → `frontend` 폴더 선택
-3. 환경변수 설정: `VITE_API_URL` (Render URL)
-4. Deploy
-
 ---
 
 ## 설계 의도 및 강조하고 싶은 점
@@ -100,6 +54,10 @@ npm run dev
 ## 아쉬운 점 및 개선 여지
 
 - **크롤링 안정성**: 무신사 페이지 구조 변경 시 셀렉터가 깨질 수 있어, 공식 API나 더 견고한 파싱 로직이 필요합니다.
-- **이미지 분석**: 현재는 텍스트 정보만 분석하는데, GPT-4o Vision으로 실제 모델 사진을 함께 분석하면 "손으로 잡고 있는 부분"을 직접 감지할 수 있습니다.
+- **이미지 분석**: 현재는 텍스트 정보만 분석하는데, GPT-4o Vision으로 실제 모델 사진이나 제품 사진도 함께 분석하면 더 정교한 답변을 줄 수 있을 것 같습니다.
 - **프로필 정교화**: 구매 피드백 루프(실제로 어땠어요? / 반품 사유)를 수집해 체형 프로필을 점점 정교하게 만드는 기능이 있으면 좋겠습니다.
 - **다른 플랫폼 지원**: 지그재그, 에이블리, W컨셉 등으로 크롤링 대상을 확장하면 더 유용해집니다.
+- **로그인 및 사용자 맞춤 기능**: 로그인 기능을 추가하면 프로필을 저장하고 히스토리 기반의 개인화된 추천이 가능해집니다.
+- **프롬프트 엔지니어링으로 고도화**: AI 분석 결과가 때로 주관적으로 느껴질 수 있어, 더 구체적인 판단 기준과 근거를 포함하도록 프롬프트를 정교하게 다듬을 여지가 있습니다.
+- **응답 형식 개선**: 분석 결과가 텍스트로만 출력되어 다소 길게 느껴질 수 있습니다. 핵심 정보를 표나 항목별로 정리해 한눈에 파악할 수 있게 시각화하면 사용성이 높아질 것 같습니다.
+- **체형 데이터 학습**: 다양한 체형 유형에 대한 패션 지식을 사전 학습 데이터로 추가하면, 현재보다 더 정확하고 신뢰도 높은 추천이 가능해질 것으로 기대합니다.
