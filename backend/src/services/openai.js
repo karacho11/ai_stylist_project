@@ -15,7 +15,7 @@ function buildSystemPrompt(userProfile) {
 - 평소 사이즈: ${userProfile.size || "미입력"}
 - 체형 특징: ${userProfile.bodyShape || "미입력"}
 - 어깨/골반: ${userProfile.shoulderHip || "미입력"}
-- 복부 커버 중요도: ${userProfile.tummyCover || "미입력"}
+- 커버 희망 부위: ${userProfile.tummyCover || "미입력"}
 - 소재 선호도: ${userProfile.fabricPreference || "미입력"}
 - 스타일 우선순위: ${userProfile.stylePreference || "미입력"}
     `.trim()
@@ -86,8 +86,8 @@ async function onboardingChat(userMessage, conversationHistory = []) {
 수집해야 할 정보:
 1. 키와 평소 입는 사이즈 (상의/하의)
 2. 어깨, 골반, 허리 중 어느 부위가 제일 넓고 제일 좁은지
-3. 복부 쪽 커버가 중요한지
-4. 소재 선호도 (두꺼운 것 선호 vs 얇고 가벼운 것 선호 / 신축성 중요 여부)
+3. 커버하고 싶은 신체 부위가 있는지 (복부, 허벅지, 팔뚝 등 어디든)
+4. 소재 선호도 (두꺼운 것 선호 vs 얇고 가벼운 것 선호 / 신축성 중요 여부 / 그 외 소재에서 중요하게 보는 요소가 있으면 모두)
 5. 스타일 우선순위 (편함 vs 날씬해 보임 vs 세련됨)
 
 규칙:
