@@ -43,7 +43,11 @@ ${profileSummary}
 /**
  * 상품 정보 기반 스타일링 분석
  */
-async function analyzeProduct(productData, userProfile, conversationHistory = []) {
+async function analyzeProduct(
+  productData,
+  userProfile,
+  conversationHistory = [],
+) {
   const systemPrompt = buildSystemPrompt(userProfile);
 
   const productContext = `
